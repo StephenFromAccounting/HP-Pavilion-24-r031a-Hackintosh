@@ -14,8 +14,9 @@ Everything that went wrong on the HP Pavilion 24-r031a. [Back to the main page](
 | 8 | [UnPlugged: could not extract required info](#8-unplugged-could-not-extract-required-info) | Yes |
 | 9 | [Apple's Wi-Fi menu is empty](#9-apples-wi-fi-menu-is-empty) | Worked around |
 | 10 | [Bluetooth is stuck off](#10-bluetooth-is-stuck-off) | Yes |
-| 11 | [App Store sign-in: unknown error](#11-app-store-sign-in-unknown-error) | **No** |
+| 11 | [App Store sign-in: unknown error](#11-app-store-sign-in-unknown-error) | Yes |
 | 12 | [Wi-Fi drops out now and then](#12-wi-fi-drops-out-now-and-then) | **Cause not found** |
+| 13 | [The brightness slider does nothing](#13-the-brightness-slider-does-nothing) | Yes |
 
 ## 1. OpCore Simplify: CERTIFICATE_VERIFY_FAILED
 
@@ -117,7 +118,7 @@ If it comes back after a restart, [`bluetooth-startup.sh`](scripts/bluetooth-sta
 
 ## 11. App Store sign-in: unknown error
 
-**Not solved.** The App Store opens, but signing in failed. These all checked out, so they aren't the cause:
+**Fixed: signing in works now.** The Hackintosh side passed every check, so nothing in the boot files needed changing for it:
 
 | Check | Result |
 |---|---|
@@ -126,8 +127,20 @@ If it comes back after a restart, [`bluetooth-startup.sh`](scripts/bluetooth-sta
 | `en0` built-in | Yes |
 | Clock and internet | Right, and Apple's site answers |
 
-If you've fixed this on an RTL8822BE machine, open an issue.
+If yours passes these too, test the account itself: sign in at [account.apple.com](https://account.apple.com) in Safari, accept anything it asks for, and reset the password at [iforgot.apple.com](https://iforgot.apple.com) if it's refused. Then try the App Store again. Don't keep retrying, because Apple can lock the account for a while.
 
 ## 12. Wi-Fi drops out now and then
 
 **Cause not found yet.** Wi-Fi and Bluetooth share one card, so they may be getting in each other's way. The driver doesn't always reconnect by itself. TRCC does that part.
+
+## 13. The brightness slider does nothing
+
+**Cause:** OpCore Simplify adds the backlight file for laptops only, and this screen is wired like a laptop's.
+
+**Fix:** add `SSDT-PNLF.aml` to OpenCore. Download the [brightness folder](scripts/brightness), then run this from inside it and restart:
+
+```bash
+sudo bash brightness.sh
+```
+
+It keeps a copy of your old settings. `sudo bash brightness.sh undo` puts them back.

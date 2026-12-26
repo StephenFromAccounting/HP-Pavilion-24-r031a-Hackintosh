@@ -30,11 +30,12 @@
 | Wi-Fi | ✅ 2.4 and 5 GHz | Feixiao driver, controlled by [TRCC](https://github.com/StephenFromAccounting/TRCC-Top-Right-Corner-Corrector) |
 | Bluetooth | ✅ after a fix | [Clear macOS's "failed" mark](ERRORS.md#10-bluetooth-is-stuck-off) |
 | Sound | ✅ Shows as Internal Speakers | Comes with OpCore Simplify's build |
+| Brightness | ✅ | [Backlight file for OpenCore](ERRORS.md#13-the-brightness-slider-does-nothing) |
 | Touchscreen | ✅ | [TouchRelay](https://github.com/fpt-duongtx/touchrelay) |
 | Apple's Wi-Fi menu | ❌ | It can't see this driver, so TRCC replaces it |
-| Apple account sign-in | ⚠️ Not solved | [What I ruled out](ERRORS.md#11-app-store-sign-in-unknown-error) |
+| Apple account sign-in | ✅ | [What to check if yours fails](ERRORS.md#11-app-store-sign-in-unknown-error) |
 | Ethernet | ⚠️ Shows up | Not tried with a cable |
-| Brightness, sleep | ⚠️ Not confirmed | |
+| Sleep | ⚠️ Not tested | |
 
 ## My apps
 

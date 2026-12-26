@@ -107,7 +107,9 @@ Get both files onto the HP with a USB if it's not online yet.
 3. Under NVRAM `7C436110-AB2A-4BBB-A880-FE41995C9F82`, add `bluetoothExternalDongleFailed` = `00` (Data) and `bluetoothInternalControllerInfo` = 14 bytes of `00` (Data).
 4. Restart. If it's still off, use [fix 10](ERRORS.md#10-bluetooth-is-stuck-off).
 
-## 10. Touch, snapping and the Dock
+## 10. Brightness, touch, snapping and the Dock
+
+**Brightness:** run `sudo bash brightness.sh` from the [brightness folder](scripts/brightness), then restart.
 
 **Touch:** install [TouchRelay](https://github.com/fpt-duongtx/touchrelay/releases). macOS blocks it the first time: click **Done**, then **System Settings > Privacy & Security > Open Anyway**. Turn on **Input Monitoring** and **Accessibility** for it, then open it again.
 

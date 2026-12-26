@@ -160,10 +160,11 @@ $('ok').innerHTML=[
 ['Works','Wi-Fi','2.4 and 5 GHz, through the Feixiao driver and TRCC'],
 ['Works','Bluetooth','Once macOS\'s “failed” mark is cleared'],
 ['Works','Touchscreen','With TouchRelay'],
+['Works','Brightness','With a small backlight file added to OpenCore'],
+['Works','Apple account sign-in','The App Store works too'],
 ['Works','Sound','Shows as Internal Speakers'],
-['Not solved','Apple account sign-in','The App Store opens, but signing in gave an unknown error'],
 ['Not tested','Ethernet','It shows up. I haven\'t tried a cable'],
-['Not tested','Brightness and sleep','Not confirmed yet'],
+['Not tested','Sleep','Not confirmed yet'],
 ].map(([t,n,d])=>`<li><span class="tag${t=='Works'?'':' n'}">${t}</span><div><h3>${n}</h3>${d}</div></li>`).join('');
 $('steps').innerHTML=[
 ['Build the boot files','Run OpCore Simplify on the HP. Pick macOS 24 (Sequoia) and change the model to iMac19,1.'],
@@ -175,7 +176,7 @@ $('steps').innerHTML=[
 ['Boot without the USB','Copy the EFI to the macOS drive. Keep the USB as your way back in.'],
 ['Get online','Install TRCC and pick your network.'],
 ['Add Bluetooth','Three drivers in the right order, plus the two settings they need.'],
-['Finish it off','TouchRelay, Rectangle, the instant Dock and HP Files. Then turn automatic updates off, which also stops security updates.'],
+['Finish it off','Brightness, TouchRelay, Rectangle, the instant Dock and HP Files. Then turn automatic updates off, which also stops security updates.'],
 ].map(([h,p])=>`<li><div><h3>${h}</h3><p>${p}</p></div></li>`).join('');
 $('err').innerHTML=[
 ['OpCore Simplify says CERTIFICATE_VERIFY_FAILED','Open GitHub once from PowerShell so Windows adds the certificate, then run it again.'],
@@ -187,7 +188,8 @@ $('err').innerHTML=[
 ['The USB won\'t open in recovery','Open it by hand with <code>mount_msdos</code>.'],
 ['Apple\'s Wi-Fi menu is empty','It can\'t see this driver. Use TRCC.'],
 ['Bluetooth is stuck off','Run <code>sudo nvram bluetoothExternalDongleFailed=%00</code>, then <code>sudo pkill bluetoothd</code>.'],
-['App Store sign-in: unknown error','<b>Not solved.</b> Serial, clock, network port and virtual machine checks all passed.'],
+['App Store sign-in: unknown error','Fixed. The Hackintosh passed every check, so test the account at account.apple.com next.'],
+['The brightness slider does nothing','Add <code>SSDT-PNLF.aml</code> to OpenCore. <code>brightness.sh</code> does it for you.'],
 ['Wi-Fi drops out now and then','<b>Cause not found.</b> TRCC reconnects it.'],
 ].map(([h,p])=>`<article><h3>${h}</h3><p>${p}</p></article>`).join('');
 document.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;const p=$(b.dataset.c),t=b.textContent;

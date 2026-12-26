@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Full fat big boy AIO</title>
+<meta name="claude:search" content="A Hackintosh build page for an HP Pavilion All-in-One 24-r031a running macOS Sequoia 15.7.9, styled like a full cream milk carton. Lists the parts, what works, the HP Files and TRCC apps, the tools used, setup steps and every error with its fix.">
+<meta name="description" content="macOS Sequoia 15.7.9 on an HP Pavilion All-in-One 24-r031a: what works, every error, every fix.">
+<link rel="icon" href="img/trcc-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Titan+One&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--milk:light-dark(#fff,#0b1636);--ink:light-dark(#0b1a4a,#eef3ff);--blue:#1746d1;--soft:light-dark(#e3ecff,#14245a);--red:light-dark(#d5202f,#ff6b74);--line:light-dark(#0b1a4a,#eef3ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--milk);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Titan One",Figtree,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,5vw,46px)}h3{margin:0;font-size:20px;line-height:1.25}p{margin:0;max-width:66ch}
+.in{max-width:1180px;margin:auto;padding:clamp(48px,8vw,88px) 20px}
+a{color:inherit;text-underline-offset:3px}a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+code{font:.88em ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.blue{background:var(--blue);color:#fff}.soft{background:var(--soft)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:relative;overflow:clip}
+.top .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(36px,5vw,64px) clamp(90px,12vw,150px)}
+.top h1{font-size:clamp(44px,7.2vw,84px)}
+.top p{font-size:19px;margin:20px 0 26px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:99px;font-weight:800;text-decoration:none;margin:0 8px 10px 0}
+.btn.a{background:#fff;color:#0b1a4a}.btn.b{box-shadow:inset 0 0 0 2px #fff}
+.wave{position:absolute;inset:auto 0 -1px;width:100%;height:clamp(50px,9vw,120px);display:block;fill:var(--milk)}
+.pc{position:relative}
+.screen{position:relative;aspect-ratio:16/9;border:clamp(8px,1.3vw,15px) solid #11131a;border-radius:10px;background:radial-gradient(120% 90% at 15% 100%,#39c6b4,transparent 55%),radial-gradient(100% 100% at 90% 0,#7a4df3,transparent 60%),#2a3fd6;overflow:hidden}
+.screen img{position:absolute;border-radius:7px;box-shadow:0 12px 30px #0007}
+.screen .f{left:4%;top:13%;width:66%}.screen .t{right:2.5%;top:8.5%;width:25%}
+.bar{position:absolute;inset:0 0 auto;height:5.5%;background:#0b1a4a66}
+.chin{height:clamp(24px,4vw,46px);background:#f4f6fb;border-radius:0 0 12px 12px;display:grid;place-items:center;color:#0b1a4a;font-weight:600;font-size:13px}
+.leg{width:34%;height:clamp(22px,3.4vw,40px);margin:auto;background:linear-gradient(#c3cbdc,#eef1f8)}.foot{width:52%;height:10px;margin:auto;background:#f4f6fb;border-radius:8px 8px 3px 3px}
+.pc small{display:block;text-align:center;margin-top:12px;font-size:13px}
+@media(max-width:820px){.top .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="top blue"><div class="in">
+<div>
+<h1>Full fat big boy AIO</h1>
+<p>My custom setup: an HP Pavilion All-in-One <span style="white-space:nowrap">24-r031a</span> running macOS Sequoia 15.7.9. Touchscreen, Metal graphics, Wi-Fi and all.</p>
+<a class="btn a" href="#setup">Set one up</a><a class="btn b" href="#errors">Errors and fixes</a><a class="btn b" href="https://github.com/StephenFromAccounting/HP-Pavilion-24-r031a-Hackintosh">GitHub</a>
+</div>
+<div class="pc" role="img" aria-label="Drawing of the all-in-one PC showing HP Files and the TRCC popup on its screen">
+<div class="screen"><div class="bar"></div><img class="f" src="img/hp-files.jpg" alt=""><img class="t" src="img/trcc.jpg" alt=""></div>
+<div class="chin">24-r031a</div><div class="leg"></div><div class="foot"></div>
+<small>A drawing of the machine, with my two apps showing sample files</small>
+</div></div>
+<svg class="wave" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60C120 10 230 10 330 52s170 62 270 18S800 0 900 44s190 58 300 6v70H0Z"/></svg>
+</header>
+
+<style>
+.spec{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,72px);align-items:start}
+.panel{border:3px solid var(--line);padding:18px 20px}
+.panel h2{border-bottom:12px solid var(--line);padding-bottom:8px;font-size:clamp(28px,4vw,38px)}
+.panel dl{margin:0}.panel div{display:flex;justify-content:space-between;gap:18px;border-bottom:1px solid var(--line);padding:9px 0}.panel div:last-child{border:0}
+.panel dt{font-weight:800}.panel dd{margin:0;text-align:right}
+.ok{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:14px}.ok li{display:grid;grid-template-columns:118px minmax(0,1fr);gap:16px;align-items:start}
+.tag{font-weight:800;font-size:14px;text-align:center;border-radius:99px;padding:4px 8px;background:var(--blue);color:#fff}.tag.n{background:none;box-shadow:inset 0 0 0 2px var(--red);color:var(--red)}
+@media(max-width:820px){.spec{grid-template-columns:minmax(0,1fr)}.ok li{grid-template-columns:100px minmax(0,1fr)}}
+</style>
+<section><div class="in spec">
+<div class="panel"><h2>Nutrition information</h2><dl>
+<div><dt>Model</dt><dd>HP Pavilion 24-r031a, board 838B</dd></div>
+<div><dt>Processor</dt><dd>Intel Core i3-7100T, 3.4 GHz</dd></div>
+<div><dt>Graphics</dt><dd>Intel HD 630, 1536 MB, Metal 3</dd></div>
+<div><dt>Memory</dt><dd>8 GB</dd></div>
+<div><dt>Screen</dt><dd>23.8″ touch, 1920 × 1080</dd></div>
+<div><dt>macOS drive</dt><dd>128 GB SanDisk SD9SN8W</dd></div>
+<div><dt>Second drive</dt><dd>1 TB Seagate ST1000DM003</dd></div>
+<div><dt>Wi-Fi and Bluetooth</dt><dd>Realtek RTL8822BE</dd></div>
+<div><dt>macOS</dt><dd>Sequoia 15.7.9 (24G830)</dd></div>
+<div><dt>Pretends to be</dt><dd>iMac19,1</dd></div>
+<div><dt>Boot loader</dt><dd>OpenCore</dd></div>
+</dl></div>
+<div><h2>What works</h2><ul class="ok" id="ok"></ul></div>
+</div></section>
+
+<style>
+.app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center;margin-top:44px}
+.app img.shot{display:block;width:100%;border-radius:12px;box-shadow:0 18px 44px #0005}
+.app .two{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:start}
+.app h3{display:flex;align-items:center;gap:14px;font-size:28px}.app h3 img{width:60px;height:60px}
+.app p{margin:14px 0}
+.cmd{position:relative;background:#081236;color:#fff;border-radius:12px;padding:16px;margin-top:14px}
+.cmd pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 ui-monospace,Menlo,monospace}
+.copy{font:800 15px Figtree,sans-serif;min-height:44px;padding:0 18px;border:0;border-radius:99px;background:#fff;color:#0b1a4a;margin-top:12px;cursor:pointer}
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:64px;border-top:2px solid #ffffff66;padding-top:28px}.tools p{margin-top:6px}
+@media(max-width:820px){.app,.tools{grid-template-columns:minmax(0,1fr)}.app>.shot,.app>.two{order:2}}
+</style>
+<section class="blue" id="apps"><div class="in">
+<h2>The apps on it</h2>
+<div class="app"><img class="shot" src="img/hp-files.jpg" alt="HP Files with its right-click menu open" loading="lazy"><div>
+<h3><img src="img/hp-files-icon.png" alt="">HP Files</h3>
+<p>My file manager. Windows 11 layout and right-click order, with Mac names, colour tags, Quick Look and window buttons on the left.</p>
+<a href="https://github.com/StephenFromAccounting/HP-Files">HP Files on GitHub</a>
+<div class="cmd"><pre id="c1">curl -fsSL https://raw.githubusercontent.com/StephenFromAccounting/HP-Files/main/hp-files.sh -o /tmp/hp-files.sh && bash /tmp/hp-files.sh</pre><button class="copy" data-c="c1">Copy install command</button></div>
+</div></div>
+<div class="app"><div>
+<h3><img src="img/trcc-icon.png" alt="">TRCC</h3>
+<p>Top Right Corner Corrector. Apple's Wi-Fi menu can't see this Wi-Fi card, so TRCC does the job, along with Bluetooth, sound, an equaliser, display and hidden icons.</p>
+<a href="https://github.com/StephenFromAccounting/TRCC-Top-Right-Corner-Corrector">TRCC on GitHub</a>, with the driver to download first
+<div class="cmd"><pre id="c2">curl -fsSL https://raw.githubusercontent.com/StephenFromAccounting/TRCC-Top-Right-Corner-Corrector/main/trcc.sh -o /tmp/trcc.sh && bash /tmp/trcc.sh</pre><button class="copy" data-c="c2">Copy install command</button></div>
+</div><div class="two"><img class="shot" src="img/trcc.jpg" alt="TRCC popup" loading="lazy"><img class="shot" src="img/trcc-wifi.jpg" alt="TRCC Wi-Fi window" loading="lazy"></div></div>
+<div class="tools">
+<div><h3><a href="https://github.com/fpt-duongtx/touchrelay">TouchRelay</a></h3><p>Makes the touchscreen tap, drag, scroll and pinch.</p></div>
+<div><h3><a href="https://github.com/rxhanson/Rectangle">Rectangle</a></h3><p>Window snapping. Drag a window to an edge or a corner.</p></div>
+<div><h3>Instant Dock</h3><p>It hides, then appears with no delay.</p>
+<div class="cmd"><pre id="c3">defaults write com.apple.dock autohide -bool true
+defaults write com.apple.dock autohide-delay -float 0
+defaults write com.apple.dock autohide-time-modifier -float 0
+killall Dock</pre><button class="copy" data-c="c3">Copy</button></div></div>
+</div></div></section>
+
+<style>
+.steps{counter-reset:s;list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px clamp(28px,5vw,64px)}
+.steps li{counter-increment:s;display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px}
+.steps li::before{content:counter(s);font:32px/52px "Titan One",sans-serif;height:52px;border-radius:50%;background:var(--blue);color:#fff;text-align:center}
+.steps p{margin-top:4px}.warn{border:3px solid var(--red);padding:14px 18px;margin-top:22px;max-width:none}
+@media(max-width:820px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="setup"><div class="in">
+<h2>Setup, in the order that works</h2>
+<p class="warn"><b>This erases the drive you put macOS on.</b> Back up first. You need a 32 GB USB, a wired keyboard and mouse, and a second PC.</p>
+<ol class="steps" id="steps"></ol>
+<p style="margin-top:32px"><a href="https://github.com/StephenFromAccounting/HP-Pavilion-24-r031a-Hackintosh/blob/main/SETUP.md"><b>Full steps, with every command</b></a></p>
+</div></section>
+
+<style>
+.err{margin-top:32px;border-top:3px solid var(--line)}
+.err article{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:8px clamp(20px,4vw,48px);padding:20px 0;border-bottom:1px solid var(--line)}
+.err b{color:var(--red)}
+@media(max-width:820px){.err article{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="soft" id="errors"><div class="in">
+<h2>Every error, and what fixed it</h2>
+<div class="err" id="err"></div>
+<p style="margin-top:28px"><a href="https://github.com/StephenFromAccounting/HP-Pavilion-24-r031a-Hackintosh/blob/main/ERRORS.md"><b>Longer version, with the causes</b></a></p>
+</div></section>
+
+<style>.end .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px clamp(28px,5vw,64px);padding-block:56px}.end h2{font-size:28px;margin-bottom:10px}@media(max-width:820px){.end .in{grid-template-columns:minmax(0,1fr)}}</style>
+<footer class="blue end"><div class="in">
+<div><h2>No ready-made EFI</h2><p>An EFI holds a serial number made for one machine, so build your own. Apple's licence only covers macOS on Apple-branded computers. This is a hobby build.</p></div>
+<div><h2>MIT licence</h2><p>Use it, change it, share it, keep the credit. Built on OpenCore, OpCore Simplify, UnPlugged, Feixiao and RealtekBluetoothFirmware, with graphics values from sealfx's HP 24-b212d. Made with Claude. Not made or endorsed by HP, Apple or Microsoft.</p></div>
+</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+$('ok').innerHTML=[
+['Works','Graphics','Full acceleration, after five values in config.plist'],
+['Works','Wi-Fi','2.4 and 5 GHz, through the Feixiao driver and TRCC'],
+['Works','Bluetooth','Once macOS\'s “failed” mark is cleared'],
+['Works','Touchscreen','With TouchRelay'],
+['Works','Sound','Shows as Internal Speakers'],
+['Not solved','Apple account sign-in','The App Store opens, but signing in gave an unknown error'],
+['Not tested','Ethernet','It shows up. I haven\'t tried a cable'],
+['Not tested','Brightness and sleep','Not confirmed yet'],
+].map(([t,n,d])=>`<li><span class="tag${t=='Works'?'':' n'}">${t}</span><div><h3>${n}</h3>${d}</div></li>`).join('');
+$('steps').innerHTML=[
+['Build the boot files','Run OpCore Simplify on the HP. Pick macOS 24 (Sequoia) and change the model to iMac19,1.'],
+['Turn on basic graphics','Add <code>-igfxvesa</code> to boot-args, or the screen goes black.'],
+['Get the full installer','<code>get-macos.ps1</code> downloads 15.7.9 from Apple and fits it on the USB, so you don\'t need internet later.'],
+['Change the BIOS','Esc, then F10. Turn Secure Boot off. Save your BitLocker key first if it\'s on.'],
+['Install','Esc, then F9. Press Space in OpenCore, pick the (dmg) entry, erase the right drive, run <code>go.sh</code>.'],
+['Switch to real graphics','<code>graphics.py</code> sets the five values and takes <code>-igfxvesa</code> back out.'],
+['Boot without the USB','Copy the EFI to the macOS drive. Keep the USB as your way back in.'],
+['Get online','Install TRCC and pick your network.'],
+['Add Bluetooth','Three drivers in the right order, plus the two settings they need.'],
+['Finish it off','TouchRelay, Rectangle, the instant Dock and HP Files. Then turn automatic updates off, which also stops security updates.'],
+].map(([h,p])=>`<li><div><h3>${h}</h3><p>${p}</p></div></li>`).join('');
+$('err').innerHTML=[
+['OpCore Simplify says CERTIFICATE_VERIFY_FAILED','Open GitHub once from PowerShell so Windows adds the certificate, then run it again.'],
+['OpenCore only shows Windows','Press Space. The installer is hidden by default.'],
+['AbortCommands on Port 3, over and over','Leave it. It\'s most likely the DVD drive, and macOS starts anyway.'],
+['Black screen before the installer','Add <code>-igfxvesa</code> to boot-args. It\'s slow, but you get a picture.'],
+['No graphics acceleration after the install','Take <code>-igfxvesa</code> out. Set <code>ig-platform-id 00001B59</code>, <code>device-id 16590000</code>, <code>stolenmem 00003001</code> and <code>fbmem 00009000</code>, with framebuffer patching on.'],
+['No internet in the installer','Install offline from the USB. Samsung USB tethering doesn\'t work, because macOS has no driver for it.'],
+['The USB won\'t open in recovery','Open it by hand with <code>mount_msdos</code>.'],
+['Apple\'s Wi-Fi menu is empty','It can\'t see this driver. Use TRCC.'],
+['Bluetooth is stuck off','Run <code>sudo nvram bluetoothExternalDongleFailed=%00</code>, then <code>sudo pkill bluetoothd</code>.'],
+['App Store sign-in: unknown error','<b>Not solved.</b> Serial, clock, network port and virtual machine checks all passed.'],
+['Wi-Fi drops out now and then','<b>Cause not found.</b> TRCC reconnects it.'],
+].map(([h,p])=>`<article><h3>${h}</h3><p>${p}</p></article>`).join('');
+document.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;const p=$(b.dataset.c),t=b.textContent;
+try{await navigator.clipboard.writeText(p.textContent);b.textContent='Copied'}catch{getSelection().selectAllChildren(p);b.textContent='Selected, press ⌘C'}
+setTimeout(()=>b.textContent=t,1800)});
+}
+</script>
+</body>
+</html>

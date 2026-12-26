@@ -86,7 +86,7 @@ system_profiler SPDisplaysDataType
 
 ## 7. Boot without the USB
 
-Open the EFI partition of the macOS drive and put two things on it: the USB's `EFI/OC` folder, and `BOOTx64.efi` in `EFI/BOOT`. Set **Misc > Boot > ShowPicker** to `false` to go straight into macOS. Hold **0** at power-on to get the menu back.
+Open the EFI partition of the macOS drive and put two things on it: the USB's `EFI/OC` folder, and `BOOTx64.efi` in `EFI/BOOT`. Set **Misc > Boot > ShowPicker** to `false` to go straight into macOS. Hold **0** at power-on to get the menu back. [More on the boot loader, and hiding the start-up text](BOOT.md).
 
 Keep the USB. It's your way back in.
 
@@ -125,6 +125,12 @@ killall Dock
 ```
 
 To undo it, run [`instant-dock.sh undo`](scripts/instant-dock.sh).
+
+**The eye:** shows or hides the desktop icons from the menu bar.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/StephenFromAccounting/HP-Pavilion-24-r031a-Hackintosh/main/scripts/desktop-icons.sh -o /tmp/desktop-icons.sh && bash /tmp/desktop-icons.sh
+```
 
 ## 11. HP Files
 

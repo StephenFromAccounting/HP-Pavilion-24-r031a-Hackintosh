@@ -2,7 +2,7 @@
 
 **HP Pavilion All-in-One 24-r031a running macOS Sequoia 15.7.9.** This is the whole build: what works, every error I hit, how each one was fixed, and the steps in the order that works.
 
-**[Web page](https://stephenfromaccounting.github.io/HP-Pavilion-24-r031a-Hackintosh/)** · **[Setup steps](SETUP.md)** · **[Errors and fixes](ERRORS.md)**
+**[Web page](https://stephenfromaccounting.github.io/HP-Pavilion-24-r031a-Hackintosh/)** · **[Setup steps](SETUP.md)** · **[Errors and fixes](ERRORS.md)** · **[Boot loader and quiet start-up](BOOT.md)**
 
 ![HP Files, my file manager, running a right-click menu](docs/img/hp-files.jpg)
 
@@ -15,6 +15,7 @@
 | Graphics | Intel HD Graphics 630 |
 | Memory | 8 GB ([Crucial](https://uk.crucial.com/compatible-upgrade-for/hp/pavilion-24-r031a-all-in-one) lists 2 slots, 32 GB max) |
 | Screen | 23.8" touchscreen, 1920 × 1080 |
+| Disc drive | DVD, [see the Port 3 messages](BOOT.md#the-disc-drive-problem) |
 | macOS drive | 128 GB SanDisk SD9SN8W, M.2 SATA |
 | Second drive | 1 TB Seagate ST1000DM003 |
 | Wi-Fi and Bluetooth | Realtek RTL8822BE (Bluetooth is USB `0bda:b00b`) |
@@ -31,11 +32,30 @@
 | Bluetooth | ✅ after a fix | [Clear macOS's "failed" mark](ERRORS.md#10-bluetooth-is-stuck-off) |
 | Sound | ✅ Shows as Internal Speakers | Comes with OpCore Simplify's build |
 | Brightness | ✅ | [Backlight file for OpenCore](ERRORS.md#13-the-brightness-slider-does-nothing) |
+| Start-up | ✅ Straight into macOS, no menu or text | [How it's set](BOOT.md) |
 | Touchscreen | ✅ | [TouchRelay](https://github.com/fpt-duongtx/touchrelay) |
 | Apple's Wi-Fi menu | ❌ | It can't see this driver, so TRCC replaces it |
 | Apple account sign-in | ✅ | [What to check if yours fails](ERRORS.md#11-app-store-sign-in-unknown-error) |
 | Ethernet | ⚠️ Shows up | Not tried with a cable |
 | Sleep | ⚠️ Not tested | |
+
+## My menu bar
+
+![My menu bar: eye, Rectangle, TouchRelay, hidden icons arrow, Wi-Fi, sound, Control Centre, clock and Show Desktop strip](docs/img/menu-bar.png)
+
+<img src="docs/img/trcc.jpg" width="300" align="right" alt="The TRCC popup">
+
+The taskbar corner I made, from left to right:
+
+- **Eye:** shows or hides the desktop icons
+- **Window with dots:** Rectangle, for snapping
+- **Hand:** TouchRelay, for the touchscreen
+- **Arrow:** TRCC's hidden icons. Click it and the rest slide away
+- **Wi-Fi and sound:** TRCC's own icons
+- **Control Centre icon:** opens TRCC's popup, pictured, in place of Apple's
+- **Strip after the clock:** Show Desktop, like Windows
+
+<br clear="right">
 
 ## My apps
 
@@ -43,6 +63,7 @@
 |---|---|---|
 | <img src="docs/img/hp-files-icon.png" width="48"> | **[HP Files](https://github.com/StephenFromAccounting/HP-Files)** | File manager laid out like Windows 11, with Mac names, tags and Quick Look |
 | <img src="docs/img/trcc-icon.png" width="48"> | **[TRCC](https://github.com/StephenFromAccounting/TRCC-Top-Right-Corner-Corrector)** (Top Right Corner Corrector) | Wi-Fi, Bluetooth, sound, equaliser, display and hidden icons in one menu bar popup |
+| 👁 | **[Desktop Icons](scripts/desktop-icons.sh)** | The eye. Shows or hides the desktop icons, and brings them back when macOS hides them by itself |
 
 ## Everything else on it
 

@@ -37,7 +37,7 @@ code{font:.88em ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
 .screen{position:relative;aspect-ratio:16/9;border:clamp(8px,1.3vw,15px) solid #11131a;border-radius:10px;background:radial-gradient(120% 90% at 15% 100%,#39c6b4,transparent 55%),radial-gradient(100% 100% at 90% 0,#7a4df3,transparent 60%),#2a3fd6;overflow:hidden}
 .screen img{position:absolute;border-radius:7px;box-shadow:0 12px 30px #0007}
 .screen .f{left:4%;top:13%;width:66%}.screen .t{right:2.5%;top:8.5%;width:25%}
-.bar{position:absolute;inset:0 0 auto;height:5.5%;background:#0b1a4a66}
+.bar{position:absolute;inset:0 0 auto;height:6%;background:linear-gradient(90deg,#42709a,#3a4f9f 45%,#3047a5)}.screen .bar img{position:absolute;right:0;height:100%;width:auto;border-radius:0;box-shadow:none}
 .chin{height:clamp(24px,4vw,46px);background:#f4f6fb;border-radius:0 0 12px 12px;display:grid;place-items:center;color:#0b1a4a;font-weight:600;font-size:13px}
 .leg{width:34%;height:clamp(22px,3.4vw,40px);margin:auto;background:linear-gradient(#c3cbdc,#eef1f8)}.foot{width:52%;height:10px;margin:auto;background:#f4f6fb;border-radius:8px 8px 3px 3px}
 .pc small{display:block;text-align:center;margin-top:12px;font-size:13px}
@@ -50,7 +50,7 @@ code{font:.88em ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
 <a class="btn a" href="#setup">Set one up</a><a class="btn b" href="#errors">Errors and fixes</a><a class="btn b" href="https://github.com/StephenFromAccounting/HP-Pavilion-24-r031a-Hackintosh">GitHub</a>
 </div>
 <div class="pc" role="img" aria-label="Drawing of the all-in-one PC showing HP Files and the TRCC popup on its screen">
-<div class="screen"><div class="bar"></div><img class="f" src="img/hp-files.jpg" alt=""><img class="t" src="img/trcc.jpg" alt=""></div>
+<div class="screen"><div class="bar"><img src="img/menu-bar.png" alt=""></div><img class="f" src="img/hp-files.jpg" alt=""><img class="t" src="img/trcc.jpg" alt=""></div>
 <div class="chin">24-r031a</div><div class="leg"></div><div class="foot"></div>
 <small>A drawing of the machine, with my two apps showing sample files</small>
 </div></div>
@@ -96,6 +96,24 @@ code{font:.88em ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
 .tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:64px;border-top:2px solid #ffffff66;padding-top:28px}.tools p{margin-top:6px}
 @media(max-width:820px){.app,.tools{grid-template-columns:minmax(0,1fr)}.app>.shot,.app>.two{order:2}}
 </style>
+<style>
+.mb .strip{display:block;width:100%;max-width:1203px;border-radius:12px;margin:28px 0 36px}
+.mb .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:clamp(28px,5vw,64px);align-items:start}
+.mb ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 32px}
+.mb li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px}.mb i{width:48px;height:48px;border-radius:10px;background:url(img/bar-icons.png) 0/800% 100%}
+.mb .g>img{width:100%;border-radius:14px}
+.eye{border-top:3px solid var(--line);margin-top:48px;padding-top:28px}.eye p{margin:8px 0 0}
+@media(max-width:820px){.mb .g{grid-template-columns:minmax(0,1fr)}.mb .g>img{max-width:332px}.mb ul{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="soft mb" id="bar"><div class="in">
+<h2>The corner I made</h2>
+<img class="strip" src="img/menu-bar.png" alt="Screenshot of my menu bar">
+<div class="g"><ul id="mb"></ul><img src="img/trcc.jpg" alt="The TRCC popup"></div>
+<div class="eye"><h3>The eye: Desktop Icons</h3>
+<p>Sometimes macOS hides every desktop icon by itself. This checks what macOS has really done, then offers Show or Hide to match. Your files are never touched.</p>
+<div class="cmd"><pre id="c4">curl -fsSL https://raw.githubusercontent.com/StephenFromAccounting/HP-Pavilion-24-r031a-Hackintosh/main/scripts/desktop-icons.sh -o /tmp/desktop-icons.sh &amp;&amp; bash /tmp/desktop-icons.sh</pre><button class="copy" data-c="c4">Copy install command</button></div></div>
+</div></section>
+
 <section class="blue" id="apps"><div class="in">
 <h2>The apps on it</h2>
 <div class="app"><img class="shot" src="img/hp-files.jpg" alt="HP Files with its right-click menu open" loading="lazy"><div>
@@ -140,6 +158,23 @@ killall Dock</pre><button class="copy" data-c="c3">Copy</button></div></div>
 .err b{color:var(--red)}
 @media(max-width:820px){.err article{grid-template-columns:minmax(0,1fr)}}
 </style>
+<style>
+.boot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(28px,5vw,64px);margin-top:36px}.boot p{margin-top:8px}.boot h3{font-size:24px}
+.chain{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 0;padding:0;list-style:none}.chain li{padding:12px 20px;border-radius:12px;background:#fff;color:#0b1a4a;font-weight:800}.chain li+li::before{content:"then ";font-weight:400}.chain s{font-weight:400;opacity:.75}
+@media(max-width:820px){.boot{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="blue" id="boot"><div class="in">
+<h2>Straight into macOS</h2>
+<ul class="chain"><li>HP logo</li><li>OpenCore, hidden</li><li>macOS</li></ul>
+<div class="boot">
+<div><h3>The boot loader</h3><p>OpenCore tells macOS it's on an iMac19,1, loads the drivers and fixes the graphics. Setting <code>ShowPicker</code> to <code>false</code> skips its menu. Hold <b>0</b> at power-on to get it back.</p></div>
+<div><h3>Hiding the text</h3><p>The scrolling text comes from <code>-v</code> in boot-args. Take that one word out and you get the Apple logo. Leave it in while you're setting up, because it shows what's wrong.</p></div>
+<div><h3>The disc drive</h3><p>macOS repeats <code>AbortCommands Port 3</code> as it starts, most likely from the DVD drive. It still boots. Unplugging the drive's cable is the surest fix. Don't turn off the SATA driver, because the macOS drive needs it.</p></div>
+<div><h3>Fast booting</h3><p>Turn BIOS Fast Boot off. For a quicker start, boot from the SSD in place of the USB and skip the menu, which used to wait 5 seconds.</p></div>
+</div>
+<p style="margin-top:32px"><a href="https://github.com/StephenFromAccounting/HP-Pavilion-24-r031a-Hackintosh/blob/main/BOOT.md"><b>All the boot settings and commands</b></a></p>
+</div></section>
+
 <section class="soft" id="errors"><div class="in">
 <h2>Every error, and what fixed it</h2>
 <div class="err" id="err"></div>
@@ -166,6 +201,16 @@ $('ok').innerHTML=[
 ['Not tested','Ethernet','It shows up. I haven\'t tried a cable'],
 ['Not tested','Sleep','Not confirmed yet'],
 ].map(([t,n,d])=>`<li><span class="tag${t=='Works'?'':' n'}">${t}</span><div><h3>${n}</h3>${d}</div></li>`).join('');
+$('mb').innerHTML=[
+['Desktop Icons','Shows or hides the icons on the desktop'],
+['Rectangle','Window snapping'],
+['TouchRelay','Runs the touchscreen'],
+['Hidden icons','TRCC\'s arrow. Click it and the other icons slide away'],
+['Wi-Fi','TRCC\'s own icon, because Apple\'s can\'t see the card'],
+['Sound','Volume and the equaliser'],
+['Control Centre','Opens TRCC\'s popup, pictured, in place of Apple\'s'],
+['Show Desktop','The strip after the clock, like Windows'],
+].map(([h,p],i)=>`<li><i style="background-position-x:${i/7*100}%"></i><div><h3>${h}</h3>${p}</div></li>`).join('');
 $('steps').innerHTML=[
 ['Build the boot files','Run OpCore Simplify on the HP. Pick macOS 24 (Sequoia) and change the model to iMac19,1.'],
 ['Turn on basic graphics','Add <code>-igfxvesa</code> to boot-args, or the screen goes black.'],
@@ -189,6 +234,7 @@ $('err').innerHTML=[
 ['Apple\'s Wi-Fi menu is empty','It can\'t see this driver. Use TRCC.'],
 ['Bluetooth is stuck off','Run <code>sudo nvram bluetoothExternalDongleFailed=%00</code>, then <code>sudo pkill bluetoothd</code>.'],
 ['App Store sign-in: unknown error','Fixed. The Hackintosh passed every check, so test the account at account.apple.com next.'],
+['Desktop icons vanish','macOS has two switches that hide them. My Desktop Icons app, the eye, reads both and turns them back on.'],
 ['The brightness slider does nothing','Add <code>SSDT-PNLF.aml</code> to OpenCore. <code>brightness.sh</code> does it for you.'],
 ['Wi-Fi drops out now and then','<b>Cause not found.</b> TRCC reconnects it.'],
 ].map(([h,p])=>`<article><h3>${h}</h3><p>${p}</p></article>`).join('');

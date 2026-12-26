@@ -17,6 +17,7 @@ Everything that went wrong on the HP Pavilion 24-r031a. [Back to the main page](
 | 11 | [App Store sign-in: unknown error](#11-app-store-sign-in-unknown-error) | Yes |
 | 12 | [Wi-Fi drops out now and then](#12-wi-fi-drops-out-now-and-then) | **Cause not found** |
 | 13 | [The brightness slider does nothing](#13-the-brightness-slider-does-nothing) | Yes |
+| 14 | [Desktop icons vanish](#14-desktop-icons-vanish) | Yes |
 
 ## 1. OpCore Simplify: CERTIFICATE_VERIFY_FAILED
 
@@ -38,7 +39,7 @@ Everything that went wrong on the HP Pavilion 24-r031a. [Back to the main page](
 
 **Cause:** most likely the DVD drive. I didn't unplug it to prove that.
 
-**Fix:** leave it. macOS starts and installs with the messages scrolling. Don't go hiding SATA ports in the BIOS, because the macOS drive is on the same controller.
+**Fix:** leave it. macOS starts and installs with the messages scrolling. Don't go hiding SATA ports in the BIOS, because the macOS drive is on the same controller. [All the options, and which ones to avoid](BOOT.md#the-disc-drive-problem).
 
 ## 4. Black screen before the installer
 
@@ -144,3 +145,17 @@ sudo bash brightness.sh
 ```
 
 It keeps a copy of your old settings. `sudo bash brightness.sh undo` puts them back.
+
+## 14. Desktop icons vanish
+
+**What you see:** an empty desktop, though the files are still in the Desktop folder. It happened to me more than once.
+
+**Cause:** macOS has two separate switches that hide desktop icons, and either one can get turned off. I never found out what flips them.
+
+**Fix:** install my **Desktop Icons** app, the eye in the menu bar.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/StephenFromAccounting/HP-Pavilion-24-r031a-Hackintosh/main/scripts/desktop-icons.sh -o /tmp/desktop-icons.sh && bash /tmp/desktop-icons.sh
+```
+
+It reads both switches each time you open its menu, so it offers **Hide** or **Show** to match what macOS has really done. **Show** turns both back on. It restarts Finder, so the desktop blinks. It never moves or deletes files.
